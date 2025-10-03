@@ -1,15 +1,18 @@
 <resources>
-    <string name="app_name">Android With Web View</string>
+    <string name="app_name">Android With FS Checkout</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
+    <string name="first_fragment_label">Store simulation</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
-    <string name="buy">Buy</string>
-    <string name="buy_via_browser">Buy via Browser</string>
+    <string name="buy_via_webview">WebView</string>
+    <string name="buy_via_browser">Browser</string>
+    <string name="button_prod_supercell_url">Supercell Prod</string>
+    <string name="button_test_qa_url">QA Test url</string>
+    <string name="button_test_prod_url">Prod FS test store url</string>
     <string name="product_page_content_simulation">
-        This is a simulation of a product page. Press \'Buy\' to checkout.
+        This is a simulation of a product page. Select url to visit, or type it, then press \'Buy via WebView\' , \'Custom Tab\' or \'Buy via Browser\' to checkout.
     </string>
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
@@ -19,4 +22,7 @@
         diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
         ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.\n\n
     </string>
+    <string name="call_checkout_web_view">Call CO WebView</string>
+    <string name="button_to_main">To Main View</string>
+    <string name="buy_via_custom_tab">Custom Tab</string>
 </resources>

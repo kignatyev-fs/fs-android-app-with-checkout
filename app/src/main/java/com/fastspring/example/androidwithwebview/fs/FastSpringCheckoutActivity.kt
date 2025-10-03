@@ -3,11 +3,16 @@ package com.fastspring.example.androidwithwebview.fs
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.ui.AppBarConfiguration
+import androidx.webkit.WebSettingsCompat
+import com.fastspring.example.androidwithwebview.MainActivity
 import com.fastspring.example.androidwithwebview.R
 
 class FastSpringCheckoutActivity : AppCompatActivity(), FSCheckoutListener {
@@ -18,19 +23,34 @@ class FastSpringCheckoutActivity : AppCompatActivity(), FSCheckoutListener {
         super.onCreate(savedInstanceState)
         WebView.setWebContentsDebuggingEnabled(true)
 
-        setContentView(R.layout.fs_checkout_webview )
-//        val url = "https://cdn.onfastspring.com/test-sites/prod-benchmark1grossstore-live-v2.html"
-//        val url = "https://cdn.onfastspring.com/test-sites/qa-benchmark1netstore-supercell-v1.html"
-        val url = "https://store-media-items-test.s3.us-east-1.amazonaws.com/android-test-sites/qa-benchmark1netstore-supercell-v1.html"
-//        val url = "https://google.com"
-        val webView = findViewById<WebView?>(R.id.fsCheckoutWebView)
+        setContentView(R.layout.fs_checkout_webview)
+
+        findViewById<TextView>(R.id.to_main).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+
+        val intent = getIntent()
+       val urlToOpen = intent.getStringExtra("url")!!
+
+        val webView = findViewById<WebView?>(R.id.fsCheckoutWebView)!!
         webView.setWebViewClient(WebViewClient())
         val webSettings = webView.getSettings()
         webSettings.setJavaScriptEnabled(true)
         webSettings.setDomStorageEnabled(true)
+        WebSettingsCompat.setPaymentRequestEnabled(webSettings, true);
         setTitle("FastSpring Checkout")
-        webView.addJavascriptInterface( this, "fsCheckoutListener")
-        webView.loadUrl(url)
+        webView.addJavascriptInterface(this, "fsCheckoutListener")
+        val callWebViewButton = findViewById<Button>(R.id.call_checkout_web_view)
+        callWebViewButton.setOnClickListener {
+            webView.evaluateJavascript("javascript:fsSetEmail('super-buyer-test@fastspring.com')") {
+                Log.d("FastSpringCheckoutActivity", "email set")
+            }
+        }
+
+        Log.i("Opening URL", urlToOpen)
+        webView.loadUrl("about:blank")
+        webView.loadUrl(urlToOpen )
     }
 
     override fun onSupportNavigateUp(): Boolean {

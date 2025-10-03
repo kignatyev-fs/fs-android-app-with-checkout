@@ -12,30 +12,76 @@
         android:paddingRight="16dp"
         android:orientation="vertical" >
 
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:orientation="horizontal" >
+
         <Button
-            android:id="@+id/button_buy"
+            android:id="@+id/button_buy_web_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/buy"
-            android:layout_marginTop="36dp"
+            android:text="@string/buy_via_webview"
+            android:layout_marginTop="6dp"
              />
+
+        <Button
+            android:id="@+id/button_buy_custom_tab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/buy_via_custom_tab"
+            android:layout_marginTop="6dp"
+            />
+
 
         <Button
             android:id="@+id/button_buy_via_browser"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/buy_via_browser"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="6dp"
             />
 
+
+
+
+       </LinearLayout>
+        <EditText
+            android:id="@+id/url_to_visit"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        </EditText>
         <TextView
             android:id="@+id/textview_first"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/product_page_content_simulation"
-             />
-
-
+            />
+        <Button
+            android:id="@+id/button_set_test_prod_url"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_test_prod_url"
+            android:layout_marginTop="6dp"
+            />
+        <Button
+            android:id="@+id/button_supercell_url"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_prod_supercell_url"
+            android:layout_marginTop="6dp"
+            />
+        <Button
+            android:id="@+id/button_set_test_qa_url"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_test_qa_url"
+            android:layout_marginTop="6dp"
+            />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
